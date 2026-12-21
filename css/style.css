@@ -1,0 +1,507 @@
+/* ==========================================================================
+   Mostly Coffee and Kitchen - Lembar Gaya Utama (css/style.css)
+   ==========================================================================
+   Spesifikasi Desain & Tampilan:
+   1. Tipografi Konsisten: Menggunakan 1 jenis font sans-serif standar
+      (Arial, Helvetica, sans-serif) di seluruh website.
+   2. Penegasan Nama Cafe: Class khusus `.cafe-name-bold` digunakan secara
+      eksklusif agar HANYA nama "Mostly Coffee and Kitchen" yang berbobot tebal
+      (font-weight: bold). Teks lainnya berbobot normal.
+   3. Antarmuka Pemula (Beginner-Friendly GUI): Mengutamakan kesederhanaan,
+      border abu-abu lembut, kotak kartu bersih, tombol kontras, dan tanpa efek
+      bayangan (drop-shadow) berlebih.
+   4. Responsif Penuh: Menggunakan CSS Flexbox, Grid, dan Media Query agar
+      tampilan rapi di layar smartphone (HP) maupun monitor desktop komputer.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Reset Dasar & Aturan Global
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: normal; /* Bobot bawaan normal di seluruh halaman */
+}
+
+body {
+  background-color: #f7f7f7;
+  color: #333333;
+  line-height: 1.5;
+  padding-bottom: 50px;
+}
+
+/* Penegasan khusus: Hanya nama cafe yang dipertebal */
+.cafe-name-bold {
+  font-weight: bold !important;
+}
+
+/* Pembungkus halaman agar konten tetap berada di tengah dengan lebar maksimal 900px */
+.container {
+  width: 92%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   2. Header & Navigasi
+   -------------------------------------------------------------------------- */
+header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #dddddd;
+  padding: 15px 0;
+  margin-bottom: 25px;
+}
+
+.nav-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo-link {
+  text-decoration: none;
+  color: #222222;
+  font-size: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #555555;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   3. Komponen Kartu / Box Konten Umum
+   -------------------------------------------------------------------------- */
+.card-box {
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.section-heading {
+  font-size: 18px;
+  border-bottom: 2px solid #eeeeee;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+  color: #222222;
+}
+
+/* --------------------------------------------------------------------------
+   4. Beranda & Suasana Cafe
+   -------------------------------------------------------------------------- */
+.hero-box {
+  background-color: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 25px 20px;
+  margin-bottom: 25px;
+}
+
+.hero-title {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #111111;
+}
+
+/* Kotak alamat lokasi cafe di Beji Timur Depok */
+.cafe-location-box {
+  background-color: #f1f5f9;
+  border-left: 4px solid #3b82f6;
+  padding: 12px 15px;
+  margin: 15px 0 20px;
+  font-size: 14px;
+}
+
+.location-title {
+  color: #1e3a8a;
+  margin-bottom: 4px;
+}
+
+/* Grid 3 Poin Suasana Cafe di Beranda */
+.suasana-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.suasana-item {
+  background-color: #fafafa;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 14px;
+}
+
+.suasana-headline {
+  font-size: 15px;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.suasana-notes {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   5. Daftar Menu Singkat & Kontrol Kuantitas (+/-)
+   -------------------------------------------------------------------------- */
+.menu-category-title {
+  font-size: 16px;
+  background-color: #f8fafc;
+  padding: 8px 12px;
+  border-left: 3px solid #64748b;
+  margin: 18px 0 10px;
+  color: #334155;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 12px 14px;
+  background-color: #ffffff;
+  gap: 10px;
+}
+
+.menu-item-info {
+  flex: 1;
+}
+
+.menu-item-name {
+  font-size: 15px;
+  color: #111827;
+  margin-bottom: 2px;
+}
+
+.menu-item-desc {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+}
+
+.menu-item-price {
+  font-size: 13px;
+  color: #059669;
+}
+
+/* Kontrol tombol kuantitas [+] dan [-] */
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-qty {
+  width: 32px;
+  height: 32px;
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-qty:hover {
+  background-color: #e5e7eb;
+}
+
+.qty-display {
+  min-width: 28px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Kotak ringkasan hijau pesanan menu terpilih */
+.order-summary-box {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 12px 15px;
+  border-radius: 4px;
+  margin-top: 15px;
+  font-size: 14px;
+  display: none; /* Muncul otomatis via JS jika ada menu dipilih */
+}
+
+/* --------------------------------------------------------------------------
+   6. Form Reservasi Sederhana
+   -------------------------------------------------------------------------- */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: #333333;
+}
+
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 14px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background-color: #ffffff;
+  outline: none;
+}
+
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: #3b82f6;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* Peringatan toleransi jam kedatangan */
+.notes-highlight {
+  font-size: 12px;
+  color: #b45309;
+  background-color: #fef3c7;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* Teks pesan error validasi input */
+.error-text {
+  font-size: 12px;
+  color: #dc2626;
+  margin-top: 4px;
+  display: none;
+}
+
+.error-text.show {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   7. Tombol Aksi (Buttons)
+   -------------------------------------------------------------------------- */
+/* Tombol Submit Biru Utama */
+.btn-submit {
+  width: 100%;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-submit:hover {
+  background-color: #1d4ed8;
+}
+
+/* Tombol Hijau WhatsApp */
+.btn-wa {
+  display: inline-block;
+  width: 100%;
+  background-color: #16a34a;
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  margin-top: 10px;
+}
+
+.btn-wa:hover {
+  background-color: #15803d;
+}
+
+/* Tombol Sekunder Abu-Abu (Tutup Modal) */
+.btn-secondary {
+  width: 100%;
+  background-color: #6b7280;
+  color: #ffffff;
+  border: none;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.btn-secondary:hover {
+  background-color: #4b5563;
+}
+
+/* --------------------------------------------------------------------------
+   8. SATU Pop-up Tunggal (Single Modal Flow)
+   -------------------------------------------------------------------------- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid #999999;
+}
+
+.modal-header-simple {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.modal-title-simple {
+  font-size: 16px;
+  color: #111827;
+}
+
+.modal-close-simple {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #888888;
+}
+
+/* Tabel Rincian Reservasi di Dalam Modal */
+.summary-table-simple {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.summary-table-simple td {
+  padding: 6px 4px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.summary-table-simple td:first-child {
+  color: #666666;
+  width: 42%;
+}
+
+.summary-table-simple td:last-child {
+  color: #111111;
+  text-align: right;
+}
+
+/* Kotak Barcode QRIS */
+.qris-box-simple {
+  text-align: center;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.qris-img-simple {
+  width: 180px;
+  height: 180px;
+  border: 1px solid #cccccc;
+  background-color: #ffffff;
+  margin: 8px auto;
+  display: block;
+}
+
+/* Tampilan Status Sukses (Muncul saat tombol bayar diklik) */
+.success-box-simple {
+  display: none;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.success-title-text {
+  font-size: 20px;
+  color: #16a34a;
+  margin-bottom: 8px;
+}
+
+.success-desc-text {
+  font-size: 13px;
+  color: #4b5563;
+  margin-bottom: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Footer Sederhana
+   -------------------------------------------------------------------------- */
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: #777777;
+  padding: 20px 0;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 30px;
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsivitas Layar Ponsel Pintar / Mobile (HP)
+   -------------------------------------------------------------------------- */
+@media (max-width: 650px) {
+  /* Ubah susunan 3 kolom suasana menjadi 1 kolom vertikal */
+  .suasana-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Susun navigasi header ke bawah pada layar sempit */
+  .nav-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  nav a {
+    margin-left: 0;
+    margin-right: 15px;
+  }
+}
