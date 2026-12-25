@@ -1,4 +1,4 @@
-// Konfigurasi global cafe (nama, alamat, WhatsApp admin, deposit)
+// Konfigurasi global cafe (nama, alamat, WhatsApp admin, uang muka)
 const CONFIG = {
   cafe: {
     name: "Mostly Coffee and Kitchen",
@@ -7,7 +7,7 @@ const CONFIG = {
     openingHours: "08:00 - 22:00 WIB"
   },
   reservation: {
-    depositAmount: 50000, // Deposit flat Rp 50.000
+    depositAmount: 50000, // Uang muka flat Rp 50.000
     lateNote: "keterlambatan maksimal 10-15 menit"
   },
   qris: {

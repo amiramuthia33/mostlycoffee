@@ -60,7 +60,7 @@ def run_tests():
     assert created["deposit_amount"] == 50000
     assert created["late_note"] == "keterlambatan maksimal 10-15 menit"
     
-    print(f"   [PASS] Reservasi baru tersimpan: {created['name']} | Deposit: Rp {created['deposit_amount']:,}")
+    print(f"   [PASS] Reservasi baru tersimpan: {created['name']} | Uang Muka: Rp {created['deposit_amount']:,}")
 
     # 4. Nama mengandung angka/simbol
     print("\n>>> 4. Menguji Penolakan Nama Tidak Valid...")

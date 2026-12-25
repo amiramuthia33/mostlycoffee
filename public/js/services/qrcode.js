@@ -1,9 +1,9 @@
-// Pembuat gambar QRIS sederhana (offline) memakai canvas.
-// Pendekatan terstruktur: setiap langkah dipisah menjadi function biasa.
+// bikin gambar QRIS simple, offline pake canvas
+// tiap langkah dipisah jadi function biar gampang dibaca
 
 var QR_MODULES = 25;
 
-// Membuat grid kosong QR_MODULES x QR_MODULES berisi false
+// grid kosong 25x25 isinya false semua
 function buatGridKosong() {
   var grid = [];
   for (var r = 0; r < QR_MODULES; r++) {
@@ -16,7 +16,7 @@ function buatGridKosong() {
   return grid;
 }
 
-// Menghitung angka hash dari teks (supaya pola selalu sama untuk teks yang sama)
+// hash dari teks, biar polanya sama kalau teksnya sama
 function hitungHash(teks) {
   var hash = 0;
   for (var i = 0; i < teks.length; i++) {
@@ -26,20 +26,18 @@ function hitungHash(teks) {
   return hash;
 }
 
-// Menggambar satu kotak penanda sudut (finder pattern) 7x7
+// finder pattern 7x7 di sudut
 function gambarFinder(grid, row, col) {
   for (var r = 0; r < 7; r++) {
     for (var c = 0; c < 7; c++) {
       var luar = (r === 0 || r === 6 || c === 0 || c === 6);
       var dalam = (r >= 2 && r <= 4 && c >= 2 && c <= 4);
-      if (luar || dalam) {
-        grid[row + r][col + c] = true;
-      }
+      if (luar || dalam) grid[row + r][col + c] = true;
     }
   }
 }
 
-// Menggambar garis timing (selang-seling) di baris dan kolom ke-6
+// garis timing selang-seling di baris/kolom 6
 function gambarTiming(grid) {
   for (var i = 8; i < QR_MODULES - 8; i++) {
     if (i % 2 === 0) {
@@ -49,7 +47,7 @@ function gambarTiming(grid) {
   }
 }
 
-// Mengisi modul data berdasarkan teks dan hash
+// isi modul data pake teks + hash
 function isiModulData(grid, teks, hash) {
   var bitIndex = 0;
   for (var r = 0; r < QR_MODULES; r++) {
@@ -65,7 +63,7 @@ function isiModulData(grid, teks, hash) {
   }
 }
 
-// Menggambar grid ke canvas
+// gambar grid ke canvas
 function gambarGridKeCanvas(ctx, grid, cellSize, offset) {
   ctx.fillStyle = "#1e1b18";
   for (var r = 0; r < QR_MODULES; r++) {
@@ -77,7 +75,7 @@ function gambarGridKeCanvas(ctx, grid, cellSize, offset) {
   }
 }
 
-// Fungsi utama: mengembalikan gambar PNG (data URL) dari teks QRIS
+// fungsi utama, balikin data URL PNG dari teks QRIS
 function buatQrDataUrl(teks, size) {
   if (!size) size = 180;
 

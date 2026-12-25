@@ -5,17 +5,20 @@
 // ---------------------------------------------------------------
 // DATA GLOBAL (state aplikasi)
 // ---------------------------------------------------------------
-var cart = {};                 // contoh: { m1: 2, m6: 1 }
+var cart = {}; // contoh: { m1: 2, m6: 1 }
 var currentReservation = null; // data reservasi yang sedang diproses
-var todayStr = "";             // tanggal hari ini (YYYY-MM-DD)
+var todayStr = ""; // tanggal hari ini (YYYY-MM-DD)
 
 // Elemen halaman (diisi oleh ambilElemen)
-var menuListContainer, menuOrderSummaryBox, selectedMenuListText, totalMenuPriceText;
+var menuListContainer,
+  menuOrderSummaryBox,
+  selectedMenuListText,
+  totalMenuPriceText;
 var form, nameInput, waInput, dateInput, timeSelect, paxSelect, notesInput;
 var errName, errWhatsapp, errDate, errTime, formWarningBanner;
 var singleModal, closeModalBtn, stepPaymentView, stepSuccessView;
 var confirmPaymentBtn, btnSendWhatsapp, btnFinishModal, qrisImage;
-
+var stepErrorView, errorListServer, btnBackToForm;
 // ---------------------------------------------------------------
 // FUNGSI BANTU
 // ---------------------------------------------------------------
@@ -47,6 +50,9 @@ function ambilElemen() {
   btnSendWhatsapp = document.getElementById("btnSendWhatsapp");
   btnFinishModal = document.getElementById("btnFinishModal");
   qrisImage = document.getElementById("qrisImage");
+  stepErrorView = document.getElementById("stepErrorView");
+  errorListServer = document.getElementById("errorListServer");
+  btnBackToForm = document.getElementById("btnBackToForm");
 }
 
 function formatRupiah(num) {
@@ -81,19 +87,41 @@ function cariMenuById(id) {
 // ---------------------------------------------------------------
 function buatHtmlSatuItem(item) {
   var qty = cart[item.id] || 0;
-  return '' +
-    '<div class="menu-item-row" data-id="' + item.id + '">' +
-      '<div class="menu-item-info">' +
-        '<div class="menu-item-name"><span class="cafe-name-bold">' + item.name + '</span></div>' +
-        '<div class="menu-item-desc">' + item.description + '</div>' +
-        '<div class="menu-item-price">' + formatRupiah(item.price) + '</div>' +
-      '</div>' +
-      '<div class="qty-control">' +
-        '<button type="button" class="btn-qty btn-minus" data-id="' + item.id + '" aria-label="Kurangi kuantitas ' + item.name + '">-</button>' +
-        '<span class="qty-display" id="qty-' + item.id + '">' + qty + '</span>' +
-        '<button type="button" class="btn-qty btn-plus" data-id="' + item.id + '" aria-label="Tambah kuantitas ' + item.name + '">+</button>' +
-      '</div>' +
-    '</div>';
+  return (
+    "" +
+    '<div class="menu-item-row" data-id="' +
+    item.id +
+    '">' +
+    '<div class="menu-item-info">' +
+    '<div class="menu-item-name"><span class="cafe-name-bold">' +
+    item.name +
+    "</span></div>" +
+    '<div class="menu-item-desc">' +
+    item.description +
+    "</div>" +
+    '<div class="menu-item-price">' +
+    formatRupiah(item.price) +
+    "</div>" +
+    "</div>" +
+    '<div class="qty-control">' +
+    '<button type="button" class="btn-qty btn-minus" data-id="' +
+    item.id +
+    '" aria-label="Kurangi kuantitas ' +
+    item.name +
+    '">-</button>' +
+    '<span class="qty-display" id="qty-' +
+    item.id +
+    '">' +
+    qty +
+    "</span>" +
+    '<button type="button" class="btn-qty btn-plus" data-id="' +
+    item.id +
+    '" aria-label="Tambah kuantitas ' +
+    item.name +
+    '">+</button>' +
+    "</div>" +
+    "</div>"
+  );
 }
 
 function buatHtmlKategori(kategori) {
@@ -109,8 +137,11 @@ function buatHtmlKategori(kategori) {
   }
 
   if (adaItem) {
-    html += '<div class="menu-category-title"><span class="cafe-name-bold">' + kategori + '</span></div>';
-    html += '<div class="menu-list">' + isiList + '</div>';
+    html +=
+      '<div class="menu-category-title"><span class="cafe-name-bold">' +
+      kategori +
+      "</span></div>";
+    html += '<div class="menu-list">' + isiList + "</div>";
   }
   return html;
 }
@@ -287,7 +318,11 @@ function validasiForm() {
   if (tanggalValid()) {
     tampilkanError(dateInput, errDate, "");
   } else {
-    tampilkanError(dateInput, errDate, "Tanggal reservasi tidak boleh di masa lalu.");
+    tampilkanError(
+      dateInput,
+      errDate,
+      "Tanggal reservasi tidak boleh di masa lalu.",
+    );
     valid = false;
     elemenPertamaSalah = elemenPertamaSalah || dateInput;
   }
@@ -324,7 +359,7 @@ function buatDataReservasi() {
     pax: paxSelect.value,
     notes: notesInput.value.trim(),
     menuItems: buatDaftarMenuTeks(),
-    deposit: CONFIG.reservation.depositAmount
+    deposit: CONFIG.reservation.depositAmount,
   };
 }
 
@@ -355,7 +390,8 @@ function tampilkanBaris(idBaris, idIsi, teks) {
 function isiPopup(data) {
   document.getElementById("popName").textContent = data.name;
   document.getElementById("popWhatsapp").textContent = data.whatsapp;
-  document.getElementById("popDateTime").textContent = data.date + " | Pukul " + data.time + " WIB";
+  document.getElementById("popDateTime").textContent =
+    data.date + " | Pukul " + data.time + " WIB";
   document.getElementById("popPax").textContent = data.pax + " Orang";
 
   var teksCatatan = "";
@@ -369,11 +405,15 @@ function isiPopup(data) {
 function bukaPopup(data) {
   stepPaymentView.style.display = "block";
   stepSuccessView.style.display = "none";
+  stepErrorView.style.display = "none";
+  aturTombolBayar(false);
 
   isiPopup(data);
 
-  var teksQris = "00020101021226580016ID.CO.MOSTLY.WWW01189360091800000000000215" +
-    CONFIG.qris.nmid + "520458125303360540500005802ID5919MOSTLY COFFEE6005DEPOK6304";
+  var teksQris =
+    "00020101021226580016ID.CO.MOSTLY.WWW01189360091800000000000215" +
+    CONFIG.qris.nmid +
+    "520458125303360540500005802ID5919MOSTLY COFFEE6005DEPOK6304";
   qrisImage.src = buatQrDataUrl(teksQris, 180);
 
   singleModal.classList.add("active");
@@ -387,11 +427,17 @@ function tutupPopup() {
 // BAGIAN PEMBAYARAN SUKSES DAN WHATSAPP
 // ---------------------------------------------------------------
 function buatPesanWhatsapp(data) {
-  var pesan = "Halo " + CONFIG.cafe.name + ", saya ingin konfirmasi reservasi meja:\n\n";
+  var pesan =
+    "Halo " + CONFIG.cafe.name + ", saya ingin konfirmasi reservasi meja:\n\n";
   pesan += "* Nama Pemesan: " + data.name + "\n";
   pesan += "* No. HP / WhatsApp: " + data.whatsapp + "\n";
   pesan += "* Tanggal Reservasi: " + data.date + "\n";
-  pesan += "* Jam Kedatangan: " + data.time + " WIB (" + CONFIG.reservation.lateNote + ")\n";
+  pesan +=
+    "* Jam Kedatangan: " +
+    data.time +
+    " WIB (" +
+    CONFIG.reservation.lateNote +
+    ")\n";
   pesan += "* Jumlah Tamu: " + data.pax + " Orang\n";
 
   if (data.notes) {
@@ -401,7 +447,10 @@ function buatPesanWhatsapp(data) {
     pesan += "* Pesanan Menu: " + data.menuItems.join(", ") + "\n";
   }
 
-  pesan += "* Status Pembayaran: SUDAH DIBAYAR VIA QRIS (Deposit " + formatRupiah(data.deposit) + ")\n\n";
+  pesan +=
+    "* Status Pembayaran: SUDAH DIBAYAR VIA QRIS (Uang Muka " +
+    formatRupiah(data.deposit) +
+    ")\n\n";
   pesan += "Mohon dicatat dan dikonfirmasi, terima kasih!";
   return pesan;
 }
@@ -427,13 +476,59 @@ function tampilkanSukses() {
   stepSuccessView.style.display = "block";
 
   document.getElementById("sucName").textContent = currentReservation.name;
-  document.getElementById("sucDateTime").textContent = currentReservation.date + " | Pukul " + currentReservation.time + " WIB";
-  document.getElementById("sucPax").textContent = currentReservation.pax + " Orang";
+  document.getElementById("sucDateTime").textContent =
+    currentReservation.date + " | Pukul " + currentReservation.time + " WIB";
+  document.getElementById("sucPax").textContent =
+    currentReservation.pax + " Orang";
 }
 
 // Mengirim data reservasi ke server Python (app.py) agar masuk reservations.json.
 // Kalau server tidak jalan (misalnya index.html dibuka langsung), reservasi
 // tetap lanjut ke WhatsApp supaya pelanggan tidak terhambat.
+function aturTombolBayar(sedangProses) {
+  confirmPaymentBtn.disabled = sedangProses;
+  if (sedangProses) {
+    confirmPaymentBtn.textContent = "Memproses...";
+  } else {
+    confirmPaymentBtn.textContent = "Saya Sudah Bayar QRIS";
+  }
+}
+
+function reservasiBerhasil() {
+  aturTombolBayar(false);
+  tampilkanSukses();
+  btnSendWhatsapp.href = buatLinkWhatsapp(
+    buatPesanWhatsapp(currentReservation),
+  );
+}
+
+function ambilPesanError(hasil) {
+  if (hasil.errors && hasil.errors.length > 0) {
+    return hasil.errors;
+  }
+  if (hasil.error) {
+    return [hasil.error];
+  }
+  return ["Server tidak bisa memproses reservasi. Coba lagi."];
+}
+
+function tampilkanGagal(daftarPesan) {
+  aturTombolBayar(false);
+  errorListServer.innerHTML = "";
+  for (var i = 0; i < daftarPesan.length; i++) {
+    var item = document.createElement("li");
+    item.textContent = daftarPesan[i];
+    errorListServer.appendChild(item);
+  }
+  stepPaymentView.style.display = "none";
+  stepSuccessView.style.display = "none";
+  stepErrorView.style.display = "block";
+}
+
+function kembaliKeForm() {
+  tutupPopup();
+}
+
 function simpanKeServer(data) {
   var paket = {
     name: data.name,
@@ -442,37 +537,37 @@ function simpanKeServer(data) {
     time: data.time,
     pax: data.pax,
     notes: data.notes,
-    menu_items: data.menuItems
+    menu_items: data.menuItems,
   };
 
   fetch("/api/reserve", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(paket)
+    body: JSON.stringify(paket),
   })
     .then(function (respon) {
       return respon.json();
     })
     .then(function (hasil) {
       if (hasil.success) {
-        console.log("Reservasi tersimpan di server.");
+        reservasiBerhasil();
       } else {
-        console.log("Server menolak data:", hasil.errors);
+        tampilkanGagal(ambilPesanError(hasil));
       }
     })
-    .catch(function (error) {
-      console.log("Server tidak terhubung, data tidak tersimpan:", error);
+    .catch(function () {
+      tampilkanGagal([
+        "Server tidak terhubung. Pastikan server berjalan, lalu coba lagi.",
+      ]);
     });
 }
 
 function prosesBayar() {
   if (!currentReservation) return;
 
+  aturTombolBayar(true);
   simpanKeServer(currentReservation);
-  tampilkanSukses();
-  btnSendWhatsapp.href = buatLinkWhatsapp(buatPesanWhatsapp(currentReservation));
 }
-
 // ---------------------------------------------------------------
 // BAGIAN SELESAI (RESET)
 // ---------------------------------------------------------------
@@ -520,6 +615,7 @@ function pasangEvent() {
   confirmPaymentBtn.addEventListener("click", prosesBayar);
   closeModalBtn.addEventListener("click", tutupPopup);
   btnFinishModal.addEventListener("click", selesaiPesan);
+  btnBackToForm.addEventListener("click", kembaliKeForm);
 }
 
 function mulaiAplikasi() {
