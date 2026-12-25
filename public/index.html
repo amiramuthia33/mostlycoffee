@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mostly Coffee and Kitchen - Reservasi Meja & Menu</title>
+
+    <!-- ========================================================================
+       BAGIAN 1: CSS / STYLING TERPADU (ALL-IN-ONE STYLE)
+       - Menggunakan 1 jenis font standar (Arial, Helvetica, sans-serif).
+       - Penegasan huruf tebal HANYA khusus untuk nama "Mostly Coffee and Kitchen".
+       - Tata letak sederhana, rapi, bersih, dan ramah pemula (beginner-friendly).
+       - Responsif untuk tampilan layar ponsel pintar (HP) maupun komputer desktop.
+       ======================================================================== -->
+    <style>
+      /* 1. Aturan Dasar & Reset */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: normal; /* Semua teks default berbobot normal */
+      }
+
+      body {
+        background-color: #f7f7f7;
+        color: #333333;
+        line-height: 1.5;
+        padding-bottom: 50px;
+      }
+
+      /* Penegasan khusus: Hanya nama cafe yang dipertebal */
+      .cafe-name-bold {
+        font-weight: bold !important;
+      }
+
+      /* Kontainer pembungkus tengah */
+      .container {
+        width: 92%;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      /* 2. Header & Navigasi Sederhana */
+      header {
+        background-color: #ffffff;
+        border-bottom: 1px solid #dddddd;
+        padding: 15px 0;
+        margin-bottom: 25px;
+      }
+
+      .nav-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .logo-link {
+        text-decoration: none;
+        color: #222222;
+        font-size: 20px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #555555;
+        margin-left: 15px;
+        font-size: 14px;
+      }
+
+      nav a:hover {
+        color: #000000;
+        text-decoration: underline;
+      }
+
+      /* 3. Komponen Card Box */
+      .card-box,
+      .hero-box {
+        background-color: #ffffff;
+        border: 1px solid #cccccc;
+        border-radius: 6px;
+        padding: 20px;
+        margin-bottom: 25px;
+      }
+
+      .hero-title {
+        font-size: 24px;
+        margin-bottom: 10px;
+        color: #111111;
+      }
+
+      .section-heading {
+        font-size: 18px;
+        border-bottom: 2px solid #eeeeee;
+        padding-bottom: 8px;
+        margin-bottom: 15px;
+        color: #222222;
+      }
+
+      /* Kotak Alamat Lokasi Cafe di Depok */
+      .cafe-location-box {
+        background-color: #f1f5f9;
+        border-left: 4px solid #3b82f6;
+        padding: 12px 15px;
+        margin: 15px 0 20px;
+        font-size: 14px;
+      }
+
+      .location-title {
+        color: #1e3a8a;
+        margin-bottom: 4px;
+      }
+
+      /* 3 Poin Suasana Cafe di Beranda */
+      .suasana-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 15px;
+      }
+
+      .suasana-item {
+        background-color: #fafafa;
+        border: 1px solid #e2e8f0;
+        border-radius: 4px;
+        padding: 14px;
+      }
+
+      .suasana-headline {
+        font-size: 15px;
+        color: #1f2937;
+        margin-bottom: 6px;
+      }
+
+      .suasana-notes {
+        font-size: 13px;
+        color: #64748b;
+        line-height: 1.4;
+      }
+
+      /* 4. Daftar Menu Singkat (Tanpa Foto) & Tombol +/- */
+      .menu-category-title {
+        font-size: 16px;
+        background-color: #f8fafc;
+        padding: 8px 12px;
+        border-left: 3px solid #64748b;
+        margin: 18px 0 10px;
+        color: #334155;
+      }
+
+      .menu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .menu-item-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #e5e7eb;
+        border-radius: 4px;
+        padding: 12px 14px;
+        background-color: #ffffff;
+        gap: 10px;
+      }
+
+      .menu-item-info {
+        flex: 1;
+      }
+
+      .menu-item-name {
+        font-size: 15px;
+        color: #111827;
+        margin-bottom: 2px;
+      }
+
+      .menu-item-desc {
+        font-size: 12px;
+        color: #6b7280;
+        margin-bottom: 4px;
+      }
+
+      .menu-item-price {
+        font-size: 13px;
+        color: #059669;
+      }
+
+      /* Kontrol kuantitas [+] dan [-] */
+      .qty-control {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .btn-qty {
+        width: 32px;
+        height: 32px;
+        background-color: #f3f4f6;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .btn-qty:hover {
+        background-color: #e5e7eb;
+      }
+
+      .qty-display {
+        min-width: 28px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      /* Kotak Ringkasan Menu Terpilih */
+      .order-summary-box {
+        background-color: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        padding: 12px 15px;
+        border-radius: 4px;
+        margin-top: 15px;
+        font-size: 14px;
+        display: none; /* Muncul jika ada menu yang dipilih */
+      }
+
+      /* 5. Form Reservasi Sederhana */
+      .form-group {
+        margin-bottom: 16px;
+      }
+
+      .form-label {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 5px;
+        color: #333333;
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 9px 12px;
+        font-size: 14px;
+        border: 1px solid #cccccc;
+        border-radius: 4px;
+        background-color: #ffffff;
+        outline: none;
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        border-color: #3b82f6;
+      }
+
+      .form-textarea {
+        resize: vertical;
+        min-height: 70px;
+      }
+
+      /* Peringatan keterlambatan */
+      .notes-highlight {
+        font-size: 12px;
+        color: #b45309;
+        background-color: #fef3c7;
+        padding: 4px 8px;
+        border-radius: 4px;
+        display: inline-block;
+        margin-top: 4px;
+      }
+
+      /* Teks Pesan Error Validasi */
+      .error-text {
+        font-size: 12px;
+        color: #dc2626;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .error-text.show {
+        display: block;
+      }
+
+      .form-input.input-error,
+      .form-select.input-error {
+        border-color: #dc2626;
+        background-color: #fef2f2;
+      }
+
+      .form-warning-banner {
+        display: none;
+        background-color: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        padding: 10px 12px;
+        border-radius: 4px;
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+
+      .form-warning-banner.show {
+        display: block;
+      }
+
+      /* 6. Tombol Aksi */
+      .btn-submit {
+        width: 100%;
+        background-color: #2563eb;
+        color: #ffffff;
+        border: none;
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .btn-submit:hover {
+        background-color: #1d4ed8;
+      }
+
+      .btn-wa {
+        display: inline-block;
+        width: 100%;
+        background-color: #16a34a;
+        color: #ffffff;
+        text-decoration: none;
+        text-align: center;
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        border: none;
+        margin-top: 10px;
+      }
+
+      .btn-wa:hover {
+        background-color: #15803d;
+      }
+
+      .btn-secondary {
+        width: 100%;
+        background-color: #6b7280;
+        color: #ffffff;
+        border: none;
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 8px;
+      }
+
+      .btn-secondary:hover {
+        background-color: #4b5563;
+      }
+
+      /* 7. SATU Pop-up Tunggal (Single Modal) */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.6);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 15px;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+      }
+
+      .modal-content {
+        background-color: #ffffff;
+        border-radius: 6px;
+        width: 100%;
+        max-width: 520px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 22px;
+        border: 1px solid #999999;
+      }
+
+      .modal-header-simple {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+      }
+
+      .modal-title-simple {
+        font-size: 16px;
+        color: #111827;
+      }
+
+      .modal-close-simple {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: #888888;
+      }
+
+      .summary-table-simple {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-bottom: 15px;
+      }
+
+      .summary-table-simple td {
+        padding: 6px 4px;
+        border-bottom: 1px solid #eeeeee;
+      }
+
+      .summary-table-simple td:first-child {
+        color: #666666;
+        width: 42%;
+      }
+
+      .summary-table-simple td:last-child {
+        color: #111111;
+        text-align: right;
+      }
+
+      .qris-box-simple {
+        text-align: center;
+        background-color: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: 4px;
+        padding: 15px;
+        margin-bottom: 15px;
+      }
+
+      .qris-img-simple {
+        width: 180px;
+        height: 180px;
+        border: 1px solid #cccccc;
+        background-color: #ffffff;
+        margin: 8px auto;
+        display: block;
+      }
+
+      .success-box-simple {
+        display: none;
+        text-align: center;
+        padding: 10px 0;
+      }
+
+      .success-title-text {
+        font-size: 20px;
+        color: #16a34a;
+        margin-bottom: 8px;
+      }
+
+      .success-desc-text {
+        font-size: 13px;
+        color: #4b5563;
+        margin-bottom: 15px;
+      }
+
+      /* 8. Footer */
+      footer {
+        text-align: center;
+        font-size: 13px;
+        color: #777777;
+        padding: 20px 0;
+        border-top: 1px solid #e5e7eb;
+        margin-top: 30px;
+      }
+
+      /* 9. Responsif Mobile */
+      @media (max-width: 650px) {
+        .suasana-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-wrapper {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        nav a {
+          margin-left: 0;
+          margin-right: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========================================================================
+       BAGIAN 2: STRUKTUR TAMPILAN HTML
+       ======================================================================== -->
+
+    <!-- Header & Navbar -->
+    <header>
+      <div class="container nav-wrapper">
+        <a href="#beranda" class="logo-link">
+          <span class="cafe-name-bold">Mostly Coffee and Kitchen</span>
+        </a>
+        <nav>
+          <a href="#beranda">Beranda</a>
+          <a href="#menu">Menu</a>
+          <a href="#reservasi">Reservasi</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 1. Beranda (Lokasi Cafe & 3 Suasana) -->
+      <section class="hero-box" id="beranda">
+        <h1 class="hero-title">
+          Selamat Datang di
+          <span class="cafe-name-bold">Mostly Coffee and Kitchen</span>
+        </h1>
+
+        <div class="cafe-location-box">
+          <div class="location-title">
+            <span class="cafe-name-bold">Lokasi Cafe:</span>
+          </div>
+          <p>
+            Jl. Tauqfiqurrahman No.57A, Beji Timur, Kecamatan Beji, Kota Depok,
+            Jawa Barat 16422
+          </p>
+          <p style="margin-top: 5px; color: #555555">
+            Jam Buka: Setiap Hari, 08:00 - 22:00 WIB
+          </p>
+        </div>
+
+        <h2 class="section-heading" style="margin-top: 20px">
+          Suasana Cafe Kami
+        </h2>
+        <div class="suasana-grid">
+          <div class="suasana-item">
+            <div class="suasana-headline">
+              <span class="cafe-name-bold">Wifi ngebut &amp; colokan</span>
+            </div>
+            <div class="suasana-notes">
+              bebas wfc dan kerja kelompok seharian tanpa takut baterai habis
+            </div>
+          </div>
+          <div class="suasana-item">
+            <div class="suasana-headline">
+              <span class="cafe-name-bold">suasana asri &amp; nyaman</span>
+            </div>
+            <div class="suasana-notes">
+              area indoor &amp; outdoor dengan taman dan kolam mini yang bikin
+              rileks.
+            </div>
+          </div>
+          <div class="suasana-item">
+            <div class="suasana-headline">
+              <span class="cafe-name-bold">menu lengkap</span>
+            </div>
+            <div class="suasana-notes">
+              dari makanan sampai minuman enak dengan harga ramah
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Menu Singkat (+/- kuantitas, tanpa foto) -->
+      <section class="card-box" id="menu">
+        <h2 class="section-heading">Daftar Menu Singkat</h2>
+        <p style="font-size: 13px; color: #666666; margin-bottom: 12px">
+          Gunakan tombol <strong>+</strong> dan <strong>-</strong> jika ingin
+          memesan makanan atau minuman terlebih dahulu untuk reservasi Anda.
+        </p>
+
+        <div id="menuListContainer"></div>
+
+        <!-- Ringkasan Menu Terpilih -->
+        <div class="order-summary-box" id="menuOrderSummaryBox">
+          <div style="font-size: 14px">
+            <span class="cafe-name-bold">Menu yang Anda Pilih:</span>
+          </div>
+          <div
+            id="selectedMenuListText"
+            style="margin: 6px 0; font-size: 13px; color: #374151"
+          ></div>
+          <div style="font-size: 14px">
+            <span class="cafe-name-bold">Estimasi Total Menu:</span>
+            <span id="totalMenuPriceText" style="color: #059669">Rp 0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Form Reservasi -->
+      <section class="card-box" id="reservasi">
+        <h2 class="section-heading">Form Reservasi</h2>
+
+        <form id="simpleReservationForm" novalidate>
+          <!-- Nama -->
+          <div class="form-group">
+            <label class="form-label" for="resName">Nama Pemesan:</label>
+            <input
+              type="text"
+              id="resName"
+              class="form-input"
+              placeholder="Masukkan nama Anda"
+              required
+            />
+            <div class="error-text" id="errName">
+              Nama pemesan wajib diisi (minimal 2 huruf).
+            </div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="form-group">
+            <label class="form-label" for="resWhatsapp"
+              >Nomor WhatsApp / HP:</label
+            >
+            <input
+              type="tel"
+              id="resWhatsapp"
+              class="form-input"
+              placeholder="Contoh: 081234567890"
+              required
+            />
+            <div style="font-size: 12px; color: #666666; margin-top: 3px">
+              *Detail pesanan dan konfirmasi akan langsung dikirimkan ke
+              WhatsApp ini.
+            </div>
+            <div class="error-text" id="errWhatsapp">
+              Nomor WhatsApp wajib diisi (minimal 9 digit angka).
+            </div>
+          </div>
+
+          <!-- Tanggal -->
+          <div class="form-group">
+            <label class="form-label" for="resDate">Tanggal Reservasi:</label>
+            <input type="date" id="resDate" class="form-input" required />
+            <div class="error-text" id="errDate">
+              Tanggal reservasi tidak boleh di masa lalu.
+            </div>
+          </div>
+
+          <!-- Jam & Toleransi Keterlambatan -->
+          <div class="form-group">
+            <label class="form-label" for="resTime">Jam Kedatangan:</label>
+            <select id="resTime" class="form-select" required>
+              <option value="">-- Pilih Jam Kedatangan --</option>
+              <option value="08:00">08:00 WIB</option>
+              <option value="09:00">09:00 WIB</option>
+              <option value="10:00">10:00 WIB</option>
+              <option value="11:00">11:00 WIB</option>
+              <option value="12:00">12:00 WIB</option>
+              <option value="13:00">13:00 WIB</option>
+              <option value="14:00">14:00 WIB</option>
+              <option value="15:00">15:00 WIB</option>
+              <option value="16:00">16:00 WIB</option>
+              <option value="17:00">17:00 WIB</option>
+              <option value="18:00">18:00 WIB</option>
+              <option value="19:00" selected>19:00 WIB</option>
+              <option value="20:00">20:00 WIB</option>
+              <option value="21:00">21:00 WIB</option>
+            </select>
+            <div class="notes-highlight">
+              Catatan: keterlambatan maksimal 10-15 menit
+            </div>
+            <div class="error-text" id="errTime">
+              Jam kedatangan wajib dipilih.
+            </div>
+          </div>
+
+          <!-- Jumlah Tamu -->
+          <div class="form-group">
+            <label class="form-label" for="resPax">Jumlah Pax (Orang):</label>
+            <select id="resPax" class="form-select" required>
+              <option value="1">1 Orang</option>
+              <option value="2" selected>2 Orang</option>
+              <option value="3">3 Orang</option>
+              <option value="4">4 Orang</option>
+              <option value="5">5 Orang</option>
+              <option value="6">6 Orang</option>
+              <option value="8">8 Orang</option>
+              <option value="10">10 Orang</option>
+            </select>
+          </div>
+
+          <!-- Catatan Opsional -->
+          <div class="form-group">
+            <label class="form-label" for="resNotes">Catatan Opsional:</label>
+            <textarea
+              id="resNotes"
+              class="form-textarea"
+              placeholder="Contoh: request tempat dekat jendela, ulang tahun, kursi bayi"
+            ></textarea>
+          </div>
+
+          <!-- Info Flat Uang Muka -->
+          <div
+            style="
+              background-color: #f3f4f6;
+              padding: 12px;
+              border-radius: 4px;
+              margin: 15px 0;
+              font-size: 13px;
+            "
+          >
+            <div>
+              <span class="cafe-name-bold">Biaya Reservasi (Uang Muka):</span>
+              <strong>Rp 50.000</strong>
+            </div>
+            <div style="color: #6b7280; font-size: 12px; margin-top: 3px">
+              *Uang muka ini otomatis memotong total tagihan pesanan Anda saat
+              di kasir cafe.
+            </div>
+          </div>
+
+          <div class="form-warning-banner" id="formWarningBanner" role="alert">
+            ⚠️ Data belum dapat dikirim. Mohon periksa kembali bagian yang
+            ditandai merah.
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Lanjut ke Pembayaran QRIS →
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <!-- SATU POP-UP TUNGGAL (Modal 1 Jendela) -->
+    <div
+      class="modal-overlay"
+      id="singleModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <div class="modal-content">
+        <!-- Header Pop-up -->
+        <div class="modal-header-simple">
+          <div class="modal-title-simple" id="modalTitle">
+            <span class="cafe-name-bold">Pembayaran Uang Muka QRIS</span>
+          </div>
+          <button
+            type="button"
+            class="modal-close-simple"
+            id="closeModalBtn"
+            aria-label="Tutup jendela"
+          >
+            &times;
+          </button>
+        </div>
+
+        <!-- TAMPILAN 1: Review & QRIS -->
+        <div id="stepPaymentView">
+          <table class="summary-table-simple">
+            <tr>
+              <td>Nama Pemesan</td>
+              <td id="popName">-</td>
+            </tr>
+            <tr>
+              <td>No. WhatsApp</td>
+              <td id="popWhatsapp">-</td>
+            </tr>
+            <tr>
+              <td>Jadwal Kedatangan</td>
+              <td id="popDateTime">-</td>
+            </tr>
+            <tr>
+              <td>Toleransi Waktu</td>
+              <td style="color: #b45309">keterlambatan maksimal 10-15 menit</td>
+            </tr>
+            <tr>
+              <td>Jumlah Pax</td>
+              <td id="popPax">-</td>
+            </tr>
+            <tr id="popNotesRow" style="display: none">
+              <td>Catatan</td>
+              <td id="popNotes">-</td>
+            </tr>
+            <tr id="popMenuRow" style="display: none">
+              <td>Pesanan Menu</td>
+              <td id="popMenu">-</td>
+            </tr>
+            <tr>
+              <td>Metode Pembayaran</td>
+              <td><strong>Hanya QRIS</strong></td>
+            </tr>
+            <tr style="background-color: #f9fafb">
+              <td><span class="cafe-name-bold">Biaya Uang Muka</span></td>
+              <td>
+                <strong style="color: #2563eb; font-size: 15px"
+                  >Rp 50.000</strong
+                >
+              </td>
+            </tr>
+          </table>
+
+          <!-- QRIS Box -->
+          <div class="qris-box-simple">
+            <div style="font-size: 13px; margin-bottom: 4px">
+              <span class="cafe-name-bold">Scan QRIS Berikut:</span>
+            </div>
+            <img
+              id="qrisImage"
+              src=""
+              alt="QRIS Mostly Coffee and Kitchen"
+              class="qris-img-simple"
+            />
+            <div style="font-size: 12px; color: #555555">
+              NMID: ID1020039201928
+            </div>
+            <div style="font-size: 12px; color: #666666; margin-top: 4px">
+              Dapat di-scan dengan GoPay, OVO, DANA, BCA, Mandiri, dll.
+            </div>
+          </div>
+
+          <button type="button" class="btn-submit" id="confirmPaymentBtn">
+            Saya Sudah Bayar QRIS
+          </button>
+        </div>
+
+        <!-- TAMPILAN 2: Status Sukses & Tombol Direct WhatsApp -->
+        <div class="success-box-simple" id="stepSuccessView">
+          <div class="success-title-text">
+            <span class="cafe-name-bold">Pembayaran Anda sukses!</span>
+          </div>
+          <p class="success-desc-text">
+            Uang muka reservasi di
+            <span class="cafe-name-bold">Mostly Coffee and Kitchen</span> telah
+            diterima.
+          </p>
+
+          <div
+            style="
+              background-color: #f0fdf4;
+              border: 1px solid #bbf7d0;
+              padding: 12px;
+              border-radius: 4px;
+              margin-bottom: 15px;
+              font-size: 13px;
+              text-align: left;
+            "
+          >
+            <div>
+              <span class="cafe-name-bold">Status:</span>
+              <span style="color: #16a34a; font-weight: bold"
+                >LUNAS (Sukses)</span
+              >
+            </div>
+            <div>
+              <span class="cafe-name-bold">Nama:</span>
+              <span id="sucName">-</span>
+            </div>
+            <div>
+              <span class="cafe-name-bold">Jadwal:</span>
+              <span id="sucDateTime">-</span>
+            </div>
+            <div>
+              <span class="cafe-name-bold">Jumlah:</span>
+              <span id="sucPax">-</span>
+            </div>
+            <div style="margin-top: 6px; font-size: 12px; color: #b45309">
+              *Harap datang tepat waktu (keterlambatan maksimal 10-15 menit).
+            </div>
+          </div>
+
+          <a id="btnSendWhatsapp" href="#" target="_blank" class="btn-wa">
+            📲 Kirim Detail Pesanan ke WhatsApp
+          </a>
+
+          <button type="button" class="btn-secondary" id="btnFinishModal">
+            Tutup
+          </button>
+        </div>
+        <div class="success-box-simple" id="stepErrorView">
+          <div class="success-title-text" style="color: #dc2626">
+            <span class="cafe-name-bold">Reservasi belum berhasil</span>
+          </div>
+          <p class="success-desc-text">
+            Reservasi Anda tidak tersimpan. Perbaiki data berikut lalu coba
+            lagi:
+          </p>
+          <ul
+            id="errorListServer"
+            style="
+              background-color: #fef2f2;
+              border: 1px solid #fecaca;
+              color: #991b1b;
+              padding: 12px 12px 12px 28px;
+              border-radius: 4px;
+              margin-bottom: 15px;
+              font-size: 13px;
+              text-align: left;
+            "
+          ></ul>
+          <p style="font-size: 12px; color: #666666; margin-bottom: 12px">
+            Jika Anda sudah terlanjur membayar, hubungi admin cafe.
+          </p>
+          <button type="button" class="btn-secondary" id="btnBackToForm">
+            Kembali ke Form
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p><span class="cafe-name-bold">Mostly Coffee and Kitchen</span></p>
+        <p style="margin-top: 4px">
+          Jl. Tauqfiqurrahman No.57A, Beji Timur, Kecamatan Beji, Kota Depok,
+          Jawa Barat 16422
+        </p>
+      </div>
+    </footer>
+
+    <!-- ========================================================================
+       BAGIAN 3: JAVASCRIPT (dipisah per tugas)
+       - js/config.js           : konfigurasi cafe dan WhatsApp
+       - js/data/menuData.js    : master data menu
+       - js/services/qrcode.js  : pembuat gambar QRIS
+       - js/app.js              : logika menu, form, pembayaran, WhatsApp
+       ======================================================================== -->
+    <script src="js/config.js"></script>
+    <script src="js/data/menuData.js"></script>
+    <script src="js/services/qrcode.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
